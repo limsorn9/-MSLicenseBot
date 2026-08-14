@@ -6,20 +6,20 @@ from threading import Thread
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup, KeyboardButton
 from telegram.ext import ApplicationBuilder, ContextTypes, MessageHandler, CallbackQueryHandler, CommandHandler, filters
 
-# អាន Token ពី Environment Variables របស់ Koyeb
-TOKEN = os.environ.get("TOKEN")
+# TOKEN របស់ Telegram Bot 
+TOKEN = "8857229710:AAGsI-9cvdBfPOkZnwSchJQPIFilhcui7cc"
 
 logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
 
-# --- ផ្នែក Flask Server ដើម្បី Keep Alive ២៤ម៉ោង/២៤ម៉ោង ---
+# --- Flask Server សម្រាប់ទប់កុំឱ្យ Glitch Sleep ---
 app_web = Flask('')
 
 @app_web.route('/')
 def home():
-    return "🤖 Telegram Bot is running 24/7!"
+    return "🤖 Telegram Bot is running 24/7 on Glitch!"
 
 def run_web():
-    app_web.run(host='0.0.0.0', port=8080)
+    app_web.run(host='0.0.0.0', port=3000)
 
 def keep_alive():
     t = Thread(target=run_web)
@@ -82,16 +82,10 @@ async def handle_text_commands(update: Update, context: ContextTypes.DEFAULT_TYP
 
 # --- Run Bot & Web Server ---
 if __name__ == '__main__':
-    if not TOKEN:
-        print("កំហុស៖ មិនមាន TOKEN ទេ។ សូមពិនិត្យមើល Environment Variables ក្នុង Koyeb!")
-    else:
-        # ចាប់ផ្តើម Web Server ក្នុង Background Thread
-        keep_alive()
-        
-        # ចាប់ផ្តើម Telegram Bot
-        application = ApplicationBuilder().token(TOKEN).build()
-        application.add_handler(CommandHandler("start", start))
-        application.add_handler(CallbackQueryHandler(button_handler))
-        application.add_handler(MessageHandler(filters.TEXT, handle_text_commands))
-        print("🤖 Telegram Bot កំពុងដំណើរការ...")
-        application.run_polling()
+    keep_alive()
+    application = ApplicationBuilder().token(TOKEN).build()
+    application.add_handler(CommandHandler("start", start))
+    application.add_handler(CallbackQueryHandler(button_handler))
+    application.add_handler(MessageHandler(filters.TEXT, handle_text_commands))
+    print("🤖 Telegram Bot កំពុងដំណើរការលើ Glitch...")
+    application.run_polling()
